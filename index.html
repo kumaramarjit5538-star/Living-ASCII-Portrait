@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>Living ASCII Portrait</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hidden YouTube IFrame Player Container -->
+  <div id="yt-hidden-wrapper" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CREATOR MODE (Default view when URL has no ?id=)                      -->
+  <!-- ===================================================================== -->
+  <main id="creator-view" class="view hidden">
+    <header class="creator-header">
+      <h1>LIVING ASCII PORTRAIT</h1>
+      <p class="subtitle">Upload a portrait, pick a song hook, and share a living ASCII experience.</p>
+    </header>
+
+    <!-- Step 1: Portrait Upload -->
+    <section class="card">
+      <div class="step-label">01 / PORTRAIT PHOTO</div>
+      <label for="image-input" class="upload-box" id="upload-box">
+        <input type="file" id="image-input" accept="image/*" hidden />
+        <img id="preview-thumb" class="hidden" alt="Portrait preview" />
+        <div id="upload-placeholder">
+          <span class="plus-icon">+</span>
+          <span>Tap to select portrait photo</span>
+          <small>Auto-compressed to 320px JPEG for instant loading</small>
+        </div>
+      </label>
+      <div id="image-meta" class="meta-line hidden"></div>
+    </section>
+
+    <!-- Step 2: YouTube Music Search -->
+    <section class="card">
+      <div class="step-label">02 / SEARCH SOUNDTRACK</div>
+      <form id="search-form" class="search-row">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search song or artist on YouTube..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="search-btn" class="btn">Search</button>
+      </form>
+      <div id="search-status" class="meta-line hidden"></div>
+      <div id="search-results" class="results-list"></div>
+    </section>
+
+    <!-- Step 3: Reels-Style Hook Selector -->
+    <section class="card hidden" id="hook-section">
+      <div class="step-label">03 / SELECT HOOK SEGMENT</div>
+      <div class="selected-track-bar">
+        <span id="selected-track-title" class="truncate"></span>
+        <span id="hook-range-badge" class="badge">0:00 - 0:30</span>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <label for="start-slider">Start Time</label>
+          <span id="start-time-val">0:00</span>
+        </div>
+        <input type="range" id="start-slider" min="0" max="180" step="1" value="0" />
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <label for="duration-slider">Hook Duration</label>
+          <span id="duration-val">30s</span>
+        </div>
+        <input type="range" id="duration-slider" min="10" max="45" step="1" value="30" />
+      </div>
+
+      <button type="button" id="preview-hook-btn" class="btn btn-outline full-width">
+        ▶ Preview Hook
+      </button>
+    </section>
+
+    <!-- Step 4: Synced Captions -->
+    <section class="card hidden" id="lyrics-section">
+      <div class="step-label-row">
+        <span class="step-label">04 / SYNCED CAPTIONS</span>
+        <span id="lyrics-status" class="meta-inline"></span>
+      </div>
+      <textarea
+        id="lyrics-editor"
+        rows="6"
+        placeholder="[0:30.00] Synced lyrics appear here automatically, or type custom lines..."
+      ></textarea>
+      <p class="hint-text">
+        Keep <code>[mm:ss.xx]</code> timestamps for exact sync, or write plain lines to distribute evenly across the hook.
+      </p>
+    </section>
+
+    <!-- Step 5: Generate Share Link -->
+    <section class="card hidden" id="generate-section">
+      <button type="button" id="generate-btn" class="btn btn-primary full-width">
+        Generate Shareable Link
+      </button>
+
+      <div id="share-result" class="share-box hidden">
+        <input type="text" id="share-url-input" readonly />
+        <div class="share-actions">
+          <button type="button" id="copy-link-btn" class="btn">Copy Link</button>
+          <a id="open-preview-link" class="btn btn-outline" target="_blank" rel="noopener">Open Preview ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEWER MODE (Fullscreen view when URL contains ?id=<short_id>)        -->
+  <!-- ===================================================================== -->
+  <main id="viewer-view" class="viewer-fullscreen hidden">
+    <canvas id="ascii-canvas"></canvas>
+
+    <!-- Face-Aware Bottom Safe Zone for Synced Captions -->
+    <div id="caption-safe-zone" class="caption-safe-zone">
+      <div id="song-pill" class="song-pill"></div>
+      <div id="lyric-display" class="lyric-line"></div>
+    </div>
+
+    <!-- Tap to Open Overlay -->
+    <div id="tap-overlay" class="overlay">
+      <div class="tap-prompt">
+        <div class="pulse-ring"></div>
+        <span class="tap-text">TAP TO OPEN</span>
+        <span id="overlay-track-name" class="overlay-sub"></span>
+      </div>
+    </div>
+
+    <!-- Expired / 404 Screen -->
+    <div id="expired-overlay" class="overlay hidden">
+      <div class="expired-box">
+        <h2>LINK EXPIRED</h2>
+        <p>This Living ASCII Portrait has expired and was automatically deleted.</p>
+        <a href="./" class="btn btn-primary">Create a New Portrait</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
